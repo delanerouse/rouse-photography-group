@@ -106,6 +106,17 @@
       margin-top: 0.6rem;
     }
 
+    .sl-banner { margin: 2.5rem auto 0; max-width: 880px; }
+    .sl-banner img { display: block; width: 100%; height: auto; border-radius: 2px; }
+
+    .sl-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+      gap: 2.5rem;
+      align-items: start;
+    }
+    .sl-split .sl-photo { margin: 0; }
+
     .sl-options { list-style: none; padding: 0; margin: 1.5rem 0 0; border-top: 1px solid var(--border); }
     .sl-options li {
       display: grid;
@@ -143,6 +154,8 @@
     @media (max-width: 700px) {
       .sl-section { padding: 3.5rem 5vw; }
       .sl-options li { grid-template-columns: 1fr; gap: 0.25rem; }
+      .sl-split { grid-template-columns: 1fr; gap: 1.5rem; }
+      .sl-split .sl-photo { max-width: 320px; }
     }
   </style>
 </head>
@@ -190,6 +203,9 @@
       Alexandria, Virginia 22302<br />
       <a href="https://www.google.com/maps/search/?api=1&amp;query=4501+Ford+Avenue+Alexandria+VA+22302" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
+    <div class="sl-banner">
+      <img src="/images/location/building-sign.jpg" width="1182" height="666" alt="The 4501 e-lofts sign on the lawn in front of the glass building at 4501 Ford Avenue" />
+    </div>
   </div>
 </header>
 
@@ -198,15 +214,19 @@
   <div class="sl-wrap">
     <p class="sl-step-num">STEP 1</p>
     <h2>Find the building <em>and parking.</em></h2>
-    <p>We are in the <strong>e-lofts</strong> building at <strong>4501 Ford Avenue</strong>. Look for the large 4501 sign out front.</p>
-    <ul class="sl-options">
-      <li><span>Paid parking garage</span><span>The garage entrance is just to the right of the building. This is the closest option, and it is where we recommend parking.</span></li>
-      <li><span>Free street parking</span><span>Available on N. Hampton Drive.</span></li>
-    </ul>
-    <figure class="sl-photo">
-      <img src="/images/location/building-sign.jpg" width="1182" height="666" alt="The 4501 e-lofts building sign on the lawn in front of the glass building at 4501 Ford Avenue" loading="lazy" />
-      <figcaption>The 4501 e-lofts sign at the front of the building.</figcaption>
-    </figure>
+    <div class="sl-split">
+      <div>
+        <p>We are in the <strong>e-lofts</strong> building at <strong>4501 Ford Avenue</strong>. Look for this sign out front.</p>
+        <ul class="sl-options">
+          <li><span>Paid parking garage</span><span>The garage entrance is just to the right of the building. This is the closest option, and it is where we recommend parking.</span></li>
+          <li><span>Free street parking</span><span>Available on N. Hampton Drive.</span></li>
+        </ul>
+      </div>
+      <figure class="sl-photo">
+        <img src="/images/location/sign-address.jpg" width="666" height="1182" alt="The 4501 Ford Avenue e-lofts sign in front of the building" loading="lazy" />
+        <figcaption>The sign at the front of the building.</figcaption>
+      </figure>
+    </div>
     <figure class="sl-photo">
       <img src="/images/location/building-street.jpg" width="1182" height="666" alt="The glass e-lofts building seen from the street, with the e-lofts sign near the corner" loading="lazy" />
       <figcaption>The building from the street. The garage entrance is just to the right.</figcaption>
@@ -232,9 +252,17 @@
   <div class="sl-wrap">
     <p class="sl-step-num">STEP 3</p>
     <h2>Buzz us <em>at the door.</em></h2>
-    <p>Press <strong>1107</strong> on the intercom to buzz our loft and enter the building. We are on the <strong>first floor</strong>, Loft 107.</p>
-    <div class="sl-callout">
-      <p>Need a hand when you arrive? We are available at <a href="tel:2022573918">202-257-3918</a> on the day of your session. Questions before then? Reply to your booking confirmation email and we will get back to you.</p>
+    <div class="sl-split">
+      <div>
+        <p>Press <strong>1107</strong> on the intercom to buzz our loft and enter the building. We are on the <strong>first floor</strong>, Loft 107.</p>
+        <div class="sl-callout">
+          <p>Need a hand when you arrive? We are available at <a href="tel:2022573918">202-257-3918</a> on the day of your session. Questions before then? Reply to your booking confirmation email and we will get back to you.</p>
+        </div>
+      </div>
+      <figure class="sl-photo">
+        <img src="/images/location/loft-107-door.jpg" width="768" height="1024" alt="The Loft 107 sign beside our door" loading="lazy" />
+        <figcaption>Our door, Loft 107.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
