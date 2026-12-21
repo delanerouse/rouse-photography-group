@@ -134,6 +134,16 @@
       .fi-sched-head { flex-direction: column; align-items: start; gap: 1rem; }
       .fi-section { padding: 4rem 5vw; }
     }
+    /* How it works video */
+    .fi-section.fi-video { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+    .fi-video-frame { position: relative; max-width: 960px; margin-top: 2rem; aspect-ratio: 16 / 9; background: var(--warm); border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+    .fi-video-frame video { display: block; width: 100%; height: 100%; }
+    .fi-video-play { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .fi-video-play span { display: flex; align-items: center; gap: 0.7rem; background: var(--black); color: #fff; font: 500 1rem 'DM Sans', sans-serif; padding: 0.95rem 1.5rem; transition: background 0.2s; }
+    .fi-video-play:hover span { background: var(--gold); }
+    .fi-video-play:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .fi-video-play[hidden] { display: none; }
+
     /* Guide sign-up */
     .fi-price-grid > .fi-card:first-child { display: flex; flex-direction: column; }
     .fi-guide { display: flex; gap: 1.5rem; align-items: flex-start; padding-top: 2rem; }
@@ -257,6 +267,22 @@
   <img src="images/individuals/s-patel.jpg" alt="Studio portrait, warm neutral backdrop" loading="lazy" />
   <img src="images/individuals/s-hannah.jpg" alt="On-site portrait, office window light" loading="lazy" />
 </div>
+
+<!-- HOW IT WORKS VIDEO -->
+<section class="fi-section warm fi-video" id="how-it-works">
+  <div class="fi-wrap">
+    <h2>See how it <em>works.</em></h2>
+    <p class="fi-lede">Your whole session, from booking to finished portraits, in under a minute.</p>
+    <div class="fi-video-frame">
+      <video id="session-video" preload="none" playsinline poster="videos/signature-session-poster.jpg" aria-label="Animated video explaining how a Signature Session works, with captions">
+        <source src="videos/signature-session.mp4" type="video/mp4" />
+      </video>
+      <button type="button" class="fi-video-play" id="session-video-play" aria-label="Play the video, 47 seconds with sound">
+        <span><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1 L15 9 L1 17Z" fill="currentColor" /></svg>Play video, 0:47</span>
+      </button>
+    </div>
+  </div>
+</section>
 
 <!-- THE SESSION -->
 <section class="fi-section">
@@ -588,6 +614,27 @@
             : 'Something went wrong. Please try again in a moment, or call us at 202-257-3918.');
         });
     });
+  });
+})();
+</script>
+<script>
+/* How it works video. Nothing downloads until someone presses play. */
+(function () {
+  var video = document.getElementById('session-video');
+  var play = document.getElementById('session-video-play');
+  if (!video || !play) return;
+  play.addEventListener('click', function () {
+    play.hidden = true;
+    video.controls = true;
+    video.focus();
+    var p = video.play();
+    if (p && p.catch) p.catch(function () { /* the built-in controls are showing */ });
+  });
+  video.addEventListener('ended', function () {
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+    video.controls = false;
+    video.load();
+    play.hidden = false;
   });
 })();
 </script>
