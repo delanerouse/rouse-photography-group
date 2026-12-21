@@ -138,11 +138,12 @@
     .fi-section.fi-video { padding-top: 4.5rem; padding-bottom: 4.5rem; }
     .fi-video-frame { position: relative; max-width: 960px; margin-top: 2rem; aspect-ratio: 16 / 9; background: var(--warm); border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
     .fi-video-frame video { display: block; width: 100%; height: 100%; }
-    .fi-video-play { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .fi-video-play span { display: flex; align-items: center; gap: 0.7rem; background: var(--black); color: #fff; font: 500 1rem 'DM Sans', sans-serif; padding: 0.95rem 1.5rem; transition: background 0.2s; }
+    .fi-video-play { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; }
+    .fi-video-play span { position: absolute; left: 53.5%; top: 48%; display: flex; white-space: nowrap; align-items: center; gap: 0.7rem; background: var(--black); color: #fff; font: 500 1rem 'DM Sans', sans-serif; padding: 0.95rem 1.5rem; transition: background 0.2s; }
     .fi-video-play:hover span { background: var(--gold); }
     .fi-video-play:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
     .fi-video-play[hidden] { display: none; }
+    @media (max-width: 560px) { .fi-video-play span { font-size: 0.85rem; gap: 0.5rem; padding: 0.7rem 0.9rem; } .fi-video-play svg { width: 12px; } }
 
     /* Guide sign-up */
     .fi-price-grid > .fi-card:first-child { display: flex; flex-direction: column; }
@@ -277,8 +278,8 @@
       <video id="session-video" preload="none" playsinline poster="videos/signature-session-poster.jpg" aria-label="Animated video explaining how a Signature Session works, with captions">
         <source src="videos/signature-session.mp4" type="video/mp4" />
       </video>
-      <button type="button" class="fi-video-play" id="session-video-play" aria-label="Play the video, 47 seconds with sound">
-        <span><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1 L15 9 L1 17Z" fill="currentColor" /></svg>Play video, 0:47</span>
+      <button type="button" class="fi-video-play" id="session-video-play" aria-label="Watch, 0:47. Plays the video with sound">
+        <span><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M1 1 L15 9 L1 17Z" fill="currentColor" /></svg>Watch, 0:47</span>
       </button>
     </div>
   </div>
