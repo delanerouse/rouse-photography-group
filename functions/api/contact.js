@@ -81,9 +81,9 @@ export async function onRequestPost({ request, env }) {
     return json(400, { ok: false, error: "bad_request" });
   }
 
-  // Honeypot: real people leave this empty. Bots fill it.
-  // Return success so the bot does not learn it was caught.
-  if (clean(data.website, 200)) return json(200, { ok: true });
+  // Honeypot: real people leave this empty, but browser autofill can fill it.
+  // So it is not dropped here. checkSpam marks it, and it is filed as "Spam".
+  const honeypot = clean(data.website, 200);
 
   // Turnstile: proves a real browser submitted this.
   const passed = await verifyTurnstile(
@@ -112,7 +112,7 @@ export async function onRequestPost({ request, env }) {
   // Spam check. Runs on the cleaned values, not the raw payload.
   // Caught submissions are still filed, with Status "Spam", so nothing
   // disappears silently and false positives stay auditable.
-  const verdict = checkSpam({ name, email, phone, company, message, website: "" });
+  const verdict = checkSpam({ name, email, phone, company, message, website: honeypot });
   if (verdict.spam) {
     console.log("Spam caught", verdict.score, verdict.reasons.join("; "), email);
   }
