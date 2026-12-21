@@ -136,7 +136,12 @@
     }
     /* Guide sign-up */
     .fi-price-grid > .fi-card:first-child { display: flex; flex-direction: column; }
-    .fi-guide { margin-top: auto; padding-top: 2rem; }
+    .fi-guide { display: flex; gap: 1.5rem; align-items: flex-start; padding-top: 2rem; }
+    .fi-guide-text { flex: 1 1 0; min-width: 0; }
+    .fi-guide-cover { flex: 0 0 132px; display: block; width: 132px; }
+    .fi-guide a.fi-guide-cover { border-bottom: 0; }
+    .fi-guide-cover img { display: block; width: 100%; height: auto; border: 1px solid rgba(0,0,0,0.12); box-shadow: 0 6px 18px rgba(0,0,0,0.14); }
+    .fi-guide a.btn { color: #fff; border-bottom: 0; }
     .fi-guide h4 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.45rem; color: var(--black); margin: 0 0 0.35rem; }
     .fi-guide p { font-family: 'DM Sans', sans-serif; font-size: 0.92rem; line-height: 1.55; color: var(--mid); margin: 0 0 1rem; }
     .fi-guide form { display: flex; flex-wrap: wrap; gap: 0.6rem; }
@@ -148,6 +153,11 @@
     .fi-guide a { color: var(--black); border-bottom: 1px solid var(--gold); }
     .fi-guide .cf-turnstile { flex-basis: 100%; }
     .fi-guide [hidden] { display: none; }
+    @media (max-width: 560px) {
+      .fi-guide { display: flow-root; }
+      .fi-guide-cover { float: left; width: 92px; margin: 0 1rem 0.75rem 0; }
+      .fi-guide form { clear: both; }
+    }
   </style>
   <script type="application/ld+json">
   {
@@ -289,6 +299,8 @@
           <div class="fi-row"><span>Add professional hair and makeup<small>Artist on site before your session</small></span><span class="amt">+ $300</span></div>
         </div>
         <div class="fi-guide" id="guide">
+          <div class="fi-guide-cover" id="guide-cover"><img src="guides/what-to-wear-cover.jpg" width="401" height="520" alt="Cover of the guide, What to wear for your headshot" loading="lazy" /></div>
+          <div class="fi-guide-text">
           <h4>Not sure what to wear?</h4>
           <div id="guide-body">
             <p>Get our short guide: what photographs well, what to skip, and how to get ready.</p>
@@ -300,6 +312,7 @@
             </form>
             <p class="err" id="guide-err" role="alert" hidden></p>
             <p class="fine" id="guide-fine">We may also send you occasional headshot tips. You can opt out any time.</p>
+          </div>
           </div>
         </div>
       </div>
@@ -555,7 +568,18 @@
         .then(function (data) {
           if (!data.ok) throw new Error(data.error || 'failed');
           document.getElementById('guide-body').innerHTML =
-            '<p role="status">Thank you. Your guide is ready: <a href="guides/what-to-wear-headshot-guide.pdf" target="_blank" rel="noopener">open the guide</a>.</p>';
+            '<p role="status">Thank you. Your guide is ready.</p>' +
+            '<a class="btn btn-primary" href="guides/what-to-wear-headshot-guide.pdf" target="_blank" rel="noopener">Open the guide</a>';
+          var cover = document.getElementById('guide-cover');
+          var link = document.createElement('a');
+          link.className = 'fi-guide-cover';
+          link.href = 'guides/what-to-wear-headshot-guide.pdf';
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.tabIndex = -1;
+          link.setAttribute('aria-hidden', 'true');
+          link.innerHTML = cover.innerHTML;
+          cover.replaceWith(link);
         })
         .catch(function (ex) {
           try { if (window.turnstile) turnstile.reset(); } catch (e2) {}
