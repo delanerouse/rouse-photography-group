@@ -146,7 +146,6 @@
     .fi-guide .fine { font-size: 0.8rem; margin: 0.75rem 0 0; }
     .fi-guide .err { color: #b00020; margin: 0.6rem 0 0; }
     .fi-guide a { color: var(--black); border-bottom: 1px solid var(--gold); }
-    .fi-guide .hp-field { position: absolute; left: -9999px; }
     .fi-guide .cf-turnstile { flex-basis: 100%; }
     .fi-guide [hidden] { display: none; }
   </style>
@@ -296,10 +295,6 @@
             <form id="guide-form" novalidate>
               <label for="guide-email">Email address</label>
               <input type="email" id="guide-email" name="email" autocomplete="email" required aria-describedby="guide-fine guide-err" />
-              <div class="hp-field" aria-hidden="true">
-                <label for="guide-website">Website</label>
-                <input type="text" id="guide-website" name="website" tabindex="-1" autocomplete="off" />
-              </div>
               <button type="submit" class="btn btn-primary">Get the guide</button>
               <div class="cf-turnstile" data-sitekey="0x4AAAAAAE0gteVT62X9FoHp" data-theme="light" data-appearance="interaction-only"></div>
             </form>
@@ -554,7 +549,7 @@
       fetch('/api/guide', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email, website: form.website.value, turnstileToken: token() })
+        body: JSON.stringify({ email: email, turnstileToken: token() })
       })
         .then(function (r) { return r.json().catch(function () { return {}; }); })
         .then(function (data) {

@@ -58,8 +58,8 @@ export async function onRequestPost({ request, env }) {
     return json(400, { ok: false, error: "bad_request" });
   }
 
-  // Honeypot: real people leave this empty. Bots fill it.
-  if (clean(data.website, 200)) return json(200, { ok: true });
+  // No honeypot here on purpose: browser autofill can fill a hidden field, and
+  // the sign-up would be lost while the visitor sees success. Turnstile covers bots.
 
   const email = clean(data.email, 200).toLowerCase();
   if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(email)) {
