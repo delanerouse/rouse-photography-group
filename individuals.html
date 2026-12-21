@@ -18,6 +18,7 @@
   <meta name="twitter:title" content="Professional Headshots in Alexandria, VA | Signature Session" />
   <meta name="twitter:description" content="Your headshot, on your terms. A fully coached studio session in Alexandria, VA. Same-day selection, retouching included, pay only for the images you love." />
   <meta name="twitter:image" content="https://rousephotographygroup.com/images/og/og-individuals.jpg" />
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <link rel="stylesheet" href="style.css" />
   <style>
     .fi-hero { padding: calc(var(--nav-h) + 4rem) 5vw 4rem; background: var(--white); }
@@ -133,6 +134,21 @@
       .fi-sched-head { flex-direction: column; align-items: start; gap: 1rem; }
       .fi-section { padding: 4rem 5vw; }
     }
+    /* Guide sign-up */
+    .fi-price-grid > .fi-card:first-child { display: flex; flex-direction: column; }
+    .fi-guide { margin-top: auto; padding-top: 2rem; }
+    .fi-guide h4 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 1.45rem; color: var(--black); margin: 0 0 0.35rem; }
+    .fi-guide p { font-family: 'DM Sans', sans-serif; font-size: 0.92rem; line-height: 1.55; color: var(--mid); margin: 0 0 1rem; }
+    .fi-guide form { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .fi-guide label { flex-basis: 100%; font-size: 0.85rem; color: var(--black); }
+    .fi-guide input[type=email] { flex: 1 1 200px; min-width: 0; font: 400 1rem 'DM Sans', sans-serif; padding: 0.8rem 0.9rem; border: 1px solid var(--mid); background: #fff; color: var(--black); border-radius: 0; }
+    .fi-guide input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .fi-guide .fine { font-size: 0.8rem; margin: 0.75rem 0 0; }
+    .fi-guide .err { color: #b00020; margin: 0.6rem 0 0; }
+    .fi-guide a { color: var(--black); border-bottom: 1px solid var(--gold); }
+    .fi-guide .hp-field { position: absolute; left: -9999px; }
+    .fi-guide .cf-turnstile { flex-basis: 100%; }
+    .fi-guide [hidden] { display: none; }
   </style>
   <script type="application/ld+json">
   {
@@ -272,6 +288,24 @@
           <div class="fi-row"><span>Weekday session<small>Monday through Friday</small></span><span class="amt">$290</span></div>
           <div class="fi-row"><span>Weekend session<small>Saturday and Sunday</small></span><span class="amt">$490</span></div>
           <div class="fi-row"><span>Add professional hair and makeup<small>Artist on site before your session</small></span><span class="amt">+ $300</span></div>
+        </div>
+        <div class="fi-guide" id="guide">
+          <h4>Not sure what to wear?</h4>
+          <div id="guide-body">
+            <p>Get our short guide: what photographs well, what to skip, and how to get ready.</p>
+            <form id="guide-form" novalidate>
+              <label for="guide-email">Email address</label>
+              <input type="email" id="guide-email" name="email" autocomplete="email" required aria-describedby="guide-fine guide-err" />
+              <div class="hp-field" aria-hidden="true">
+                <label for="guide-website">Website</label>
+                <input type="text" id="guide-website" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAE0gteVT62X9FoHp" data-theme="light" data-appearance="interaction-only"></div>
+              <button type="submit" class="btn btn-primary">Get the guide</button>
+            </form>
+            <p class="err" id="guide-err" role="alert" hidden></p>
+            <p class="fine" id="guide-fine">We may also send you occasional headshot tips. You can opt out any time.</p>
+          </div>
         </div>
       </div>
       <div class="fi-card accent">
@@ -475,5 +509,63 @@
 </footer>
 
 <script src="main.js"></script>
+<script>
+/* Guide sign-up. Saves the address through /api/guide, then shows the guide link. */
+(function () {
+  var form = document.getElementById('guide-form');
+  if (!form) return;
+  var err = document.getElementById('guide-err');
+  var button = form.querySelector('button[type="submit"]');
+  var label = button.textContent;
+
+  function fail(msg) {
+    err.textContent = msg;
+    err.hidden = false;
+    button.disabled = false;
+    button.textContent = label;
+  }
+  function token() {
+    try { return (window.turnstile && turnstile.getResponse()) || ''; } catch (e) { return ''; }
+  }
+  // The bot check usually finishes on its own. Give it up to 8 seconds.
+  function waitForToken(tries, done) {
+    if (token() || tries <= 0) return done();
+    setTimeout(function () { waitForToken(tries - 1, done); }, 250);
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (button.disabled) return;
+    var email = form.email.value.trim();
+    if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(email)) {
+      fail('Please enter a valid email address.');
+      form.email.focus();
+      return;
+    }
+    err.hidden = true;
+    button.disabled = true;
+    button.textContent = 'One moment...';
+    waitForToken(32, function () {
+      fetch('/api/guide', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email, website: form.website.value, turnstileToken: token() })
+      })
+        .then(function (r) { return r.json().catch(function () { return {}; }); })
+        .then(function (data) {
+          if (!data.ok) throw new Error(data.error || 'failed');
+          document.getElementById('guide-body').innerHTML =
+            '<p role="status">Thank you. Your guide is ready: <a href="guides/what-to-wear-headshot-guide.pdf" target="_blank" rel="noopener">open the guide</a>.</p>';
+        })
+        .catch(function (ex) {
+          try { if (window.turnstile) turnstile.reset(); } catch (e2) {}
+          fail(ex.message === 'verification_failed'
+            ? 'The security check did not finish. Please wait a few seconds and try again.'
+            : 'Something went wrong. Please try again in a moment, or call us at 202-257-3918.');
+        });
+    });
+  });
+})();
+</script>
 </body>
 </html>
