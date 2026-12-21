@@ -546,6 +546,11 @@
     button.disabled = true;
     button.textContent = 'One moment...';
     waitForToken(32, function () {
+      // Some visitors are asked to tick a box. Leave it on screen and say so.
+      if (window.turnstile && !token()) {
+        fail('Please complete the quick security check above, then press Get the guide again.');
+        return;
+      }
       fetch('/api/guide', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -560,7 +565,7 @@
         .catch(function (ex) {
           try { if (window.turnstile) turnstile.reset(); } catch (e2) {}
           fail(ex.message === 'verification_failed'
-            ? 'The security check did not finish. Please wait a few seconds and try again.'
+            ? 'The security check timed out. Please wait a few seconds and try again.'
             : 'Something went wrong. Please try again in a moment, or call us at 202-257-3918.');
         });
     });
