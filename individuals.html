@@ -71,6 +71,8 @@
     .fi-note { font-family: 'DM Sans', sans-serif; font-size: 0.88rem; line-height: 1.6; color: var(--mid); margin: 1.25rem 0 0; }
     .fi-note a { color: var(--black); border-bottom: 1px solid var(--gold); text-decoration: none; }
 
+    .fi-collection { margin-top: 1.5rem; }
+
     /* Promises */
     .fi-promises { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--border); }
     .fi-promise { padding: 2rem 2rem 2rem 0; border-bottom: 1px solid var(--border); }
@@ -78,6 +80,12 @@
     .fi-promise .n { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300; line-height: 1; color: var(--gold); margin-bottom: 1rem; }
     .fi-promise h3 { font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500; color: var(--black); margin: 0 0 0.5rem; }
     .fi-promise p { font-size: 0.95rem; line-height: 1.6; color: var(--mid); margin: 0; }
+
+    /* Returning clients and referrals */
+    .fi-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: stretch; }
+    .fi-pair .fi-card { display: flex; flex-direction: column; align-items: flex-start; }
+    .fi-pair .fi-card p { font-size: 1rem; line-height: 1.65; color: var(--mid); margin: 0 0 1.5rem; }
+    .fi-pair .fi-card .btn { margin-top: auto; }
 
     /* Studios */
     .fi-studio-feature { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 1.5rem; align-items: stretch; }
@@ -116,7 +124,7 @@
     .btn:focus-visible, .fi-faq summary:focus-visible, .fi-sched-head a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
     @media (max-width: 900px) {
-      .fi-hero-inner, .fi-two, .fi-price-grid, .fi-studio-feature, .fi-band .fi-wrap { grid-template-columns: 1fr; gap: 2rem; }
+      .fi-hero-inner, .fi-two, .fi-price-grid, .fi-pair, .fi-studio-feature, .fi-band .fi-wrap { grid-template-columns: 1fr; gap: 2rem; }
       .fi-hero-figure { justify-self: start; width: min(100%, 360px); }
       .fi-strip { grid-template-columns: repeat(3, 1fr); }
       .fi-band-actions { justify-self: start; }
@@ -197,7 +205,7 @@
     <div class="fi-hero-copy">
       <h1 class="fi-kicker">Professional Headshots in Alexandria, VA · Signature Session</h1>
       <h2 class="display">Your headshot,<br /><em>on your terms.</em></h2>
-      <p class="fi-hero-p">For attorneys, consultants, executives, and anyone whose face is part of the pitch. No packages, no rush, no paying for images you don't love.</p>
+      <p class="fi-hero-p">For attorneys, consultants, executives, federal and military leaders, and anyone whose face is part of the pitch. No minimums, no rush, no paying for images you don't love.</p>
       <div class="fi-hero-actions">
         <a href="#book" class="btn btn-primary">Book a session</a>
         <a href="#pricing" class="btn btn-outline">See pricing</a>
@@ -255,7 +263,7 @@
 <section class="fi-section warm" id="pricing">
   <div class="fi-wrap">
     <h2>Simple <em>pricing.</em></h2>
-    <p class="fi-lede">One session fee for the time, one flat rate per finished image. No tiers, no bundles, no upsell at the end.</p>
+    <p class="fi-lede">One session fee for the time, then pay only for the images you choose. Buy them one at a time, or save with a collection of 5, 10, or 15.</p>
     <div class="fi-price-grid">
       <div class="fi-card">
         <h3>Session fee</h3>
@@ -270,6 +278,11 @@
         <h3>Finished images</h3>
         <p class="sub">Choose as many or as few as you want after the session. Retouching, high-resolution files, and delivery are included in the price.</p>
         <div class="fi-big">$195<small>per image</small></div>
+        <div class="fi-rows fi-collection">
+          <div class="fi-row"><span>5-image collection<small>$175 per image, save $100</small></span><span class="amt">$875</span></div>
+          <div class="fi-row"><span>10-image collection<small>$155 per image, save $400</small></span><span class="amt">$1,550</span></div>
+          <div class="fi-row"><span>15-image collection<small>About $138 per image, save $850</small></span><span class="amt">$2,075</span></div>
+        </div>
         <p class="fi-note"><strong style="color:var(--black);font-weight:500;">Love it or leave it.</strong> If you don't love what you see on the screen, walk away and owe nothing beyond the session fee. No hard feelings. Really.</p>
       </div>
     </div>
@@ -297,6 +310,46 @@
         <div class="n">3</div>
         <h3>Nothing to lose</h3>
         <p>You pay only for images you choose. If none of them are right, you don't buy any. Twenty-nine years in, that almost never happens.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOVERNMENT -->
+<section class="fi-section warm" id="government">
+  <div class="fi-wrap">
+    <h2>Leaving or advancing <em>in government?</em></h2>
+    <p class="fi-lede">Your agency photo was for the badge. This one is for what's next.</p>
+    <div class="fi-two">
+      <div>
+        <p>A move to the private sector, a consulting practice, a board seat, a speaking invitation. Each one starts with people looking you up, and an ID photo doesn't tell them much.</p>
+        <p>This is a personal session. You book it, you choose the images, and they're ready to use on LinkedIn, your resume site, or your next bio.</p>
+        <a href="#book" class="btn btn-primary">Find a time</a>
+      </div>
+      <ul class="fi-list">
+        <li><div><b>Early weekday times</b><span>, so you can come in before work.</span></div></li>
+        <li><div><b>Bring more than one look</b><span>. A suit for the bio, something more relaxed for LinkedIn.</span></div></li>
+        <li><div><b>Minutes from DC</b><span>, at our Alexandria studio.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RETURNING CLIENTS AND REFERRALS -->
+<section class="fi-section" id="returning">
+  <div class="fi-wrap">
+    <h2>Been here <em>before?</em></h2>
+    <p class="fi-lede">Welcome back. Here are two good reasons to stay in touch.</p>
+    <div class="fi-pair">
+      <div class="fi-card">
+        <h3>Time for a refresh</h3>
+        <p>New role, new look, or a few years since your last session? Your headshot should look like the person who walks into the room.</p>
+        <a href="#book" class="btn btn-outline">Book a refresh</a>
+      </div>
+      <div class="fi-card">
+        <h3>Send a friend</h3>
+        <p>When someone you refer completes a Signature Session, they get one finished image included, and you get one from your own gallery. Ask them to give us your name when they book.</p>
+        <a href="contact.html" class="btn btn-outline">Refer someone</a>
       </div>
     </div>
   </div>
@@ -332,7 +385,7 @@
       </details>
       <details>
         <summary>How many images do most people choose?</summary>
-        <p>Two to four is typical: a primary headshot, a second expression or crop, and sometimes a different outfit for a different use. There's no minimum.</p>
+        <p>Two to four is typical: a primary headshot, a second expression or crop, and sometimes a different outfit for a different use. There's no minimum. If you want more variety, collections of 5, 10, and 15 images bring the price per image down.</p>
       </details>
       <details>
         <summary>How does hair and makeup work?</summary>
@@ -358,7 +411,7 @@
         <h2>Book your <em>session.</em></h2>
         <p class="fi-lede">Choose a session type, then a time. You'll pay the session fee when you book and get a confirmation by email.</p>
       </div>
-      <a href="https://dcheadshots.as.me/schedule/45d03366/?categories[]=%2A%2A%2ADC/ALEXANDRIA%20STUDIO%2A%2A%2A%20%7C%20Signature%20Sessions" target="_blank" rel="noopener">Open in a new window</a>
+      <a href="https://dcheadshots.as.me/schedule/45d03366/?categories[]=%2A%2A%2ADC/ALEXANDRIA%20STUDIO%2A%2A%2A%20%7C%20Signature%20Sessions" target="_blank" rel="noopener">Book in a new window</a>
     </div>
     <div class="fi-sched-frame">
       <iframe src="https://dcheadshots.as.me/schedule/45d03366/?categories[]=%2A%2A%2ADC/ALEXANDRIA%20STUDIO%2A%2A%2A%20%7C%20Signature%20Sessions" title="Book a Signature Headshot Session" loading="lazy"></iframe>
